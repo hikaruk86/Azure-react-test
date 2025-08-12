@@ -1,0 +1,145 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended",
+    "plugin:@typescript-eslint/strict-type-checked",
+    "plugin:@typescript-eslint/stylistic-type-checked",
+    "prettier",
+    "plugin:tailwindcss/recommended"
+  ],
+
+  "plugins": [
+    "@typescript-eslint",
+    "simple-import-sort", // import/exportの自動ソート
+    "import",
+    "unused-imports", // import有無により、自動で追加/削除をする
+    "sort-keys-custom-order",
+    "tailwindcss"
+  ],
+
+  "parser": "@typescript-eslint/parser",
+
+  "parserOptions": {
+    "project": "./tsconfig.json"
+  },
+
+  "rules": {
+    // Variable
+    "prefer-const": "error", // 変数が再代入されない場合、let, varを許可しない
+    "no-throw-literal": "error", // throw文には、通常Errorオブジェクトを投げるべき
+    "no-unneeded-ternary": "error", // 不必要な三項演算子を嫌う
+    "no-nested-ternary": "error", // 三項演算子のネストを許可しない
+
+    // Function
+    "no-empty-function": "error", // 空の関数（中身がない関数）を禁止
+
+    // Best Practices
+    "no-lonely-if": "error", // if-elseの冗長なコードを除外
+    "no-else-return": "error", // return後にelseを使うことを禁止
+    "consistent-return": "error", // すべての分岐で return を使用すべき
+    "eqeqeq": "error", // 厳密な比較演算子のみ
+    "no-negated-condition": "error", // 否定的な条件式（!）を使用しない
+    "no-console": "warn", // consoleがないこと
+    "max-depth": ["warn", 4], // ネストは4階層まで
+
+    // Sort
+    // 型定義のソート
+    "sort-keys-custom-order/type-keys": [
+      "error",
+      { "orderedKeys": ["id", "name", "title"] }
+    ],
+
+    // Block
+    "padding-line-between-statements": [
+      "warn",
+      { "blankLine": "always", "prev": "*", "next": "return" },
+      { "blankLine": "always", "prev": "*", "next": "function" },
+      { "blankLine": "always", "prev": "*", "next": "if" },
+      { "blankLine": "always", "prev": "*", "next": "block" }
+    ],
+
+    // import/export
+    "simple-import-sort/exports": "warn", // exportを自動ソート
+    "import/first": "warn", // importがファイルの最初のコードブロックである
+    "import/newline-after-import": "warn", // import文の後に1行以上の空行が必要
+    "import/no-duplicates": "warn", // 同じモジュールを複数回importしない
+    "unused-imports/no-unused-imports": "warn", // import有無により、自動で追加/削除をする
+    "import/order": [
+      "warn",
+      {
+        "groups": [
+          ["builtin", "external"],
+          ["internal", "parent", "sibling", "index"],
+          ["type"]
+        ],
+        "newlines-between": "never", // グループ間に必ず改行を入れる
+        "pathGroupsExcludedImportTypes": [], // 独自グループの設定を適用しないグループ
+        "alphabetize": {
+          "order": "asc", // 昇順にソート
+          "caseInsensitive": true // 小文字大文字を区別する
+        },
+        // 独自グループの設定
+        "pathGroups": [
+          { "pattern": "react*", "group": "builtin", "position": "before" }, // reactは一番上
+          { "pattern": "next/**", "group": "external", "position": "after" },
+          { "pattern": "@/app/**", "group": "internal", "position": "before" },
+          {
+            "pattern": "@/contexts/**",
+            "group": "internal",
+            "position": "before"
+          },
+          {
+            "pattern": "@/components/templates/**",
+            "group": "parent",
+            "position": "before"
+          },
+          {
+            "pattern": "@/components/organisms/**",
+            "group": "sibling",
+            "position": "before"
+          },
+          {
+            "pattern": "@/components/molecules/**",
+            "group": "sibling",
+            "position": "before"
+          },
+          {
+            "pattern": "@/components/atoms/**",
+            "group": "index",
+            "position": "before"
+          },
+          { "pattern": "@/styles/**", "group": "type", "position": "after" }
+        ]
+      }
+    ],
+    "@typescript-eslint/consistent-type-imports": [
+      "error",
+      {
+        "prefer": "type-imports",
+        "disallowTypeAnnotations": false,
+        "fixStyle": "inline-type-imports"
+      }
+    ]
+  },
+
+  "overrides": [
+    {
+      "files": ["!src/app/layout.tsx"], // src/app/layout.tsxを除外
+      "rules": {
+        // オブジェクトのソート
+        "sort-keys-custom-order/object-keys": [
+          "error",
+          { "orderedKeys": ["id", "name", "title"] }
+        ]
+      }
+    }
+  ],
+
+  "settings": {
+    "tailwindcss": {
+      "groupByResponsive": true,
+      "whitelist": []
+    }
+  }
+}
