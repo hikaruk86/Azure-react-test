@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import '@fontsource/roboto';
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v13-appRouter";
 
 export const metadata: Metadata = {
-  title: "ブログサービス課題",
-  description: "Next.jsを利用したブログサービス課題です。",
+  title: "reactライブラリtest",
+  description: "ライブラリ勉強用",
 };
 
 export default function RootLayout({
@@ -13,7 +15,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body>{children}</body>
+      <body>
+        <AppRouterCacheProvider>
+          {children}
+        </AppRouterCacheProvider>
+      </body>
     </html>
   );
 }
